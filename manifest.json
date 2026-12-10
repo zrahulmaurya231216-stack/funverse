@@ -1,0 +1,10 @@
+
+{
+  "name": "FUNVERSE",
+  "short_name": "FUNVERSE",
+  "description": "Fun, Stories and Creativity",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#160d30",
+  "theme_color": "#741cff"
+}
