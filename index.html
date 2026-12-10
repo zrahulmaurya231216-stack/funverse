@@ -7,30 +7,52 @@
 <meta name="theme-color" content="#741cff">
 <meta name="description" content="FUNVERSE - Fun, Stories and Creativity">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>FUNVERSE</title>
 
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;font-family:Arial,sans-serif;
+ margin:0;
+ font-family:Arial,sans-serif;
  background:linear-gradient(140deg,#160d30,#32104d,#11152e);
- color:white;padding-bottom:80px
+ color:white;
+ padding-bottom:35px;
+ overscroll-behavior-y:contain;
+}
+button{
+ -webkit-tap-highlight-color:transparent;
+ cursor:pointer;
 }
 header{
- text-align:center;padding:25px 10px;
- background:linear-gradient(90deg,#741cff,#ec319c)
+ text-align:center;
+ padding:25px 10px;
+ background:linear-gradient(90deg,#741cff,#ec319c);
 }
-header h1{margin:0;font-size:32px}
-header p{margin:7px 0}
+header h1{margin:0;font-size:34px}
+header p{margin:8px 0 0}
 nav{
- display:flex;overflow-x:auto;gap:8px;padding:12px;
- background:#190f2c;position:sticky;top:0;z-index:5
+ display:flex;
+ overflow-x:auto;
+ gap:8px;
+ padding:12px;
+ background:#190f2c;
+ position:sticky;
+ top:0;
+ z-index:10;
+ scrollbar-width:none;
 }
 nav button{
- border:0;border-radius:20px;padding:11px 15px;
- background:#39245a;color:white;white-space:nowrap
+ border:0;
+ border-radius:20px;
+ padding:12px 15px;
+ background:#39245a;
+ color:white;
+ white-space:nowrap;
 }
-main{padding:15px;max-width:650px;margin:auto}
+nav button:active{background:#8b39ff}
+main{padding:15px;max-width:700px;margin:auto}
 .section{display:none}
 .section.active{display:block;animation:appear .3s}
 @keyframes appear{
@@ -38,34 +60,106 @@ main{padding:15px;max-width:650px;margin:auto}
  to{opacity:1;transform:translateY(0)}
 }
 .card{
- background:#281a43;border:1px solid #68419a;
- border-radius:18px;padding:17px;margin:13px 0
+ background:#281a43;
+ border:1px solid #68419a;
+ border-radius:18px;
+ padding:17px;
+ margin:13px 0;
+ transition:transform .2s;
 }
+.card:active{transform:scale(.99)}
 h2{color:#ffb5ed}
+.big{font-size:27px;font-weight:bold;color:#ffd0f1}
+.small{font-size:13px;color:#cbb9e2}
 .action{
- border:0;border-radius:12px;padding:12px 16px;
+ border:0;
+ border-radius:12px;
+ padding:12px 16px;
  background:linear-gradient(90deg,#8b39ff,#e638a4);
- color:white;font-weight:bold;margin:5px;cursor:pointer
+ color:white;
+ font-weight:bold;
+ margin:5px;
 }
 input,select{
- width:100%;padding:13px;border-radius:10px;
- border:1px solid #8b65ad;background:#160e29;
- color:white;margin:8px 0
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #8b65ad;
+ background:#160e29;
+ color:white;
+ margin:8px 0;
+ font-size:16px;
 }
 .story{line-height:1.7;white-space:pre-wrap}
-.big{font-size:25px;font-weight:bold;color:#ffd0f1}
-.small{color:#cbb9e2;font-size:13px}
 .quiz-option{
- display:block;width:100%;text-align:left;
- padding:13px;margin:8px 0;border-radius:10px;
- border:1px solid #7951a0;background:#392454;color:white
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:14px;
+ margin:8px 0;
+ border-radius:10px;
+ border:1px solid #7951a0;
+ background:#392454;
+ color:white;
+ font-size:15px;
 }
 .quiz-option:disabled{opacity:.65}
 footer{text-align:center;padding:20px;color:#bda9d2}
+
+/* Splash Screen */
+#splashScreen{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:linear-gradient(140deg,#160d30,#32104d,#11152e);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ transition:opacity .5s ease;
+}
+.splash-content h1{
+ font-size:38px;
+ color:#ffd45c;
+ text-shadow:0 0 20px #a855f7;
+}
+.splash-star{
+ font-size:75px;
+ animation:starGlow 1.2s infinite alternate;
+}
+.splash-content p{color:#ffb5ed;font-size:18px}
+.loader{
+ width:35px;
+ height:35px;
+ border:4px solid #68419a;
+ border-top:4px solid #ffd45c;
+ border-radius:50%;
+ margin:25px auto;
+ animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes starGlow{to{transform:scale(1.2)}}
+
+@media(min-width:600px){
+ main{padding:22px}
+ header h1{font-size:40px}
+}
 </style>
 </head>
 
 <body>
+
+<!-- Splash Screen -->
+<div id="splashScreen">
+ <div class="splash-content">
+  <div class="splash-star">⭐</div>
+  <h1>FUNVERSE</h1>
+  <p>Read • Play • Grow</p>
+  <div class="loader"></div>
+  <small>Loading your adventure...</small>
+ </div>
+</div>
+
 <header>
  <h1>✨ FUNVERSE ✨</h1>
  <p>Your World of Fun, Stories & Creativity</p>
@@ -81,6 +175,7 @@ footer{text-align:center;padding:20px;color:#bda9d2}
 </nav>
 
 <main>
+
 <section id="home" class="section active">
  <div class="card">
   <h2>Welcome to FUNVERSE!</h2>
@@ -88,11 +183,13 @@ footer{text-align:center;padding:20px;color:#bda9d2}
   <p class="big">🌟 Let's Explore!</p>
   <button class="action" onclick="show('fun')">Start Playing</button>
  </div>
+
  <div class="card">
   <h2>🏆 Your Points</h2>
   <p class="big" id="homePoints">0</p>
   <p class="small">Quiz khelo aur points collect karo!</p>
  </div>
+
  <div class="card">
   <h2>💡 Daily Inspiration</h2>
   <p id="quote">Dream big, start small, keep going!</p>
@@ -101,11 +198,13 @@ footer{text-align:center;padding:20px;color:#bda9d2}
 
 <section id="fun" class="section">
  <h2>🎮 Fun Zone</h2>
+
  <div class="card">
   <h3>😂 Random Joke</h3>
   <p id="joke">Welcome to FUNVERSE!</p>
   <button class="action" onclick="newJoke()">Next Joke</button>
  </div>
+
  <div class="card">
   <h3>🏆 Quiz Challenge</h3>
   <p id="question"></p>
@@ -131,20 +230,28 @@ footer{text-align:center;padding:20px;color:#bda9d2}
  <div class="card">
   <p>Create your own story!</p>
   <input id="character" placeholder="Character name">
+
   <select id="genre">
    <option value="adventure">Adventure</option>
    <option value="comedy">Comedy</option>
    <option value="mystery">Mystery</option>
    <option value="fantasy">Fantasy</option>
   </select>
+
   <select id="language">
    <option value="en">English</option>
    <option value="hi">Hindi</option>
   </select>
+
   <button class="action" onclick="createStory()">Create Story</button>
+
   <div id="createdStory" class="story"></div>
-  <button class="action" id="saveCreated" style="display:none" onclick="saveCreatedStory()">Save Story</button>
-  <button class="action" id="copyCreated" style="display:none" onclick="copyCreatedStory()">Copy Story</button>
+
+  <button class="action" id="saveCreated"
+   style="display:none" onclick="saveCreatedStory()">Save Story</button>
+
+  <button class="action" id="copyCreated"
+   style="display:none" onclick="copyCreatedStory()">Copy Story</button>
  </div>
  <p class="small">Offline story generator. Live AI is not connected yet.</p>
 </section>
@@ -152,6 +259,7 @@ footer{text-align:center;padding:20px;color:#bda9d2}
 <section id="saved" class="section">
  <h2>❤️ My Saved Stories</h2>
  <div id="savedList"></div>
+
  <h2>✍️ My Created Stories</h2>
  <div id="createdList"></div>
 </section>
@@ -167,6 +275,7 @@ footer{text-align:center;padding:20px;color:#bda9d2}
   <p>Saved Stories: <span id="savedCount">0</span></p>
  </div>
 </section>
+
 </main>
 
 <footer>Made with ❤️ for FUNVERSE</footer>
@@ -178,11 +287,13 @@ let points=Number(localStorage.getItem("fvPoints")||0);
 let saved=JSON.parse(localStorage.getItem("funverseSaved")||"[]");
 let created=JSON.parse(localStorage.getItem("createdStories")||"[]");
 let player=localStorage.getItem("fvName")||"Player";
-let lang="en",currentCreated="";
+let lang="en";
+let currentCreated="";
 
 function show(id){
  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
  $(id).classList.add("active");
+
  if(id==="saved")renderSaved();
  if(id==="profile")updateProfile();
  if(id==="stories")renderStories();
@@ -228,16 +339,19 @@ const questions=[
  {q:"Which is the largest ocean?",hi:"Sabse bada ocean kaunsa hai?",o:["Atlantic","Indian","Arctic","Pacific"],a:3}
 ];
 
-let qi=0,answered=false;
+let qi=0;
+let answered=false;
 
 function nextQuestion(){
  qi=Math.floor(Math.random()*questions.length);
  answered=false;
  $("quizResult").textContent="";
  $("quizScore").textContent="Points: "+points;
+
  let q=questions[qi];
  $("question").textContent=lang==="hi"?q.hi:q.q;
  $("options").innerHTML="";
+
  q.o.forEach((op,i)=>{
   let b=document.createElement("button");
   b.className="quiz-option";
@@ -250,7 +364,9 @@ function nextQuestion(){
 function answer(i){
  if(answered)return;
  answered=true;
+
  let q=questions[qi];
+
  if(i===q.a){
   points+=10;
   updatePoints();
@@ -258,23 +374,32 @@ function answer(i){
  }else{
   $("quizResult").textContent="Good try! Correct answer: "+q.o[q.a];
  }
+
  $("quizScore").textContent="Total points: "+points;
  document.querySelectorAll(".quiz-option").forEach(b=>b.disabled=true);
 }
 
 const stories=[
- {title:"The Magic Tree",hi:"Jaadui Ped",
- en:"One day, a child found a magical tree. It granted one wish to anyone who cared for nature. The child wished for a greener world and started planting seeds.",
- hn:"Ek din ek bachche ko jaadui ped mila. Jo prakriti ka khayal rakhta, ped uski ek ichha poori karta. Bachche ne hari-bhari duniya maangi aur paudhe lagane shuru kar diye."},
- {title:"The Brave Little Bird",hi:"Bahadur Chidiya",
- en:"A little bird was afraid to fly. One day, it tried a small jump from a branch. Slowly it learned that courage grows with practice.",
- hn:"Ek chhoti chidiya udne se darti thi. Ek din usne daali se chhoti si chhalang lagayi. Dheere-dheere usne seekha ki himmat koshish karne se badhti hai."},
- {title:"The Lost Star",hi:"Khoya Hua Sitara",
- en:"A tiny star lost its way home. A friendly moon showed it the path. The star learned that asking for help is a strength.",
- hn:"Ek chhota sitara apna raasta bhatak gaya. Ek dost chaand ne use raasta dikhaya. Sitare ne seekha ki madad maangna bhi taakat hai."},
- {title:"The Clever Rabbit",hi:"Chalak Khargosh",
- en:"A rabbit solved a tricky puzzle by staying calm and thinking carefully. Everyone learned that patience can solve big problems.",
- hn:"Ek khargosh ne shaant rehkar ek mushkil paheli suljha di. Sabne seekha ki dhairya se badi mushkilein bhi hal ho sakti hain."}
+ {
+  title:"The Magic Tree",hi:"Jaadui Ped",
+  en:"One day, a child found a magical tree. It granted one wish to anyone who cared for nature. The child wished for a greener world and started planting seeds.",
+  hn:"Ek din ek bachche ko jaadui ped mila. Jo prakriti ka khayal rakhta, ped uski ek ichha poori karta. Bachche ne hari-bhari duniya maangi aur paudhe lagane shuru kar diye."
+ },
+ {
+  title:"The Brave Little Bird",hi:"Bahadur Chidiya",
+  en:"A little bird was afraid to fly. One day, it tried a small jump from a branch. Slowly it learned that courage grows with practice.",
+  hn:"Ek chhoti chidiya udne se darti thi. Ek din usne daali se chhoti si chhalang lagayi. Dheere-dheere usne seekha ki himmat koshish karne se badhti hai."
+ },
+ {
+  title:"The Lost Star",hi:"Khoya Hua Sitara",
+  en:"A tiny star lost its way home. A friendly moon showed it the path. The star learned that asking for help is a strength.",
+  hn:"Ek chhota sitara apna raasta bhatak gaya. Ek dost chaand ne use raasta dikhaya. Sitare ne seekha ki madad maangna bhi taakat hai."
+ },
+ {
+  title:"The Clever Rabbit",hi:"Chalak Khargosh",
+  en:"A rabbit solved a tricky puzzle by staying calm and thinking carefully. Everyone learned that patience can solve big problems.",
+  hn:"Ek khargosh ne shaant rehkar ek mushkil paheli suljha di. Sabne seekha ki dhairya se badi mushkilein bhi hal ho sakti hain."
+ }
 ];
 
 function setLanguage(l){
@@ -286,18 +411,23 @@ function setLanguage(l){
 
 function renderStories(){
  $("storyList").innerHTML="";
+
  stories.forEach((s,i)=>{
   let card=document.createElement("div");
   card.className="card";
+
   let h=document.createElement("h3");
   h.textContent=lang==="hi"?s.hi:s.title;
+
   let p=document.createElement("p");
   p.className="story";
   p.textContent=lang==="hi"?s.hn:s.en;
+
   let b=document.createElement("button");
   b.className="action";
   b.textContent="❤️ Save";
   b.onclick=()=>saveStory(i);
+
   card.append(h,p,b);
   $("storyList").appendChild(card);
  });
@@ -308,67 +438,97 @@ function saveStory(i){
   saved.push(i);
   localStorage.setItem("funverseSaved",JSON.stringify(saved));
   alert("Story saved!");
- }else alert("Already saved!");
+ }else{
+  alert("Already saved!");
+ }
 }
 
 function renderSaved(){
  $("savedList").innerHTML="";
+
  saved.forEach(i=>{
-  let s=stories[i];if(!s)return;
+  let s=stories[i];
+  if(!s)return;
+
   let d=document.createElement("div");
   d.className="card";
+
   let h=document.createElement("h3");
   h.textContent=lang==="hi"?s.hi:s.title;
+
   let p=document.createElement("p");
   p.textContent=lang==="hi"?s.hn:s.en;
+
   let b=document.createElement("button");
-  b.className="action";b.textContent="Remove";
+  b.className="action";
+  b.textContent="Remove";
+
   b.onclick=()=>{
    saved=saved.filter(x=>x!==i);
    localStorage.setItem("funverseSaved",JSON.stringify(saved));
    renderSaved();
   };
+
   d.append(h,p,b);
   $("savedList").appendChild(d);
  });
- if(saved.length===0)$("savedList").textContent="No saved stories yet.";
+
+ if(saved.length===0){
+  $("savedList").textContent="No saved stories yet.";
+ }
 
  $("createdList").innerHTML="";
+
  created.forEach((s,i)=>{
   let d=document.createElement("div");
   d.className="card";
-  let h=document.createElement("h3");h.textContent=s.title;
-  let p=document.createElement("p");p.textContent=s.body;
+
+  let h=document.createElement("h3");
+  h.textContent=s.title;
+
+  let p=document.createElement("p");
+  p.textContent=s.body;
+
   let b=document.createElement("button");
-  b.className="action";b.textContent="Remove";
+  b.className="action";
+  b.textContent="Remove";
+
   b.onclick=()=>{
    created.splice(i,1);
    localStorage.setItem("createdStories",JSON.stringify(created));
    renderSaved();
   };
+
   d.append(h,p,b);
   $("createdList").appendChild(d);
  });
- if(created.length===0)$("createdList").textContent="No created stories yet.";
+
+ if(created.length===0){
+  $("createdList").textContent="No created stories yet.";
+ }
 }
 
 function createStory(){
  let name=$("character").value.trim()||"Alex";
  let genre=$("genre").value;
  let l=$("language").value;
+
  let en={
  adventure:name+" discovered a mysterious map. With courage and kindness, "+name+" explored a new place and learned that every journey teaches something valuable.",
  comedy:name+" tried to become the funniest person in town. After a few silly mistakes, everyone laughed together and became friends.",
  mystery:name+" found a strange note near an old library. By following the clues carefully, "+name+" solved the mystery of the missing book.",
  fantasy:name+" entered a magical garden where trees could talk. The garden needed help, and "+name+" discovered the power of teamwork."
  };
+
  let hi={
  adventure:name+" ko ek rahasyamayi naksha mila. Himmat aur daya ke saath "+name+" ne ek nayi jagah ki khoj ki aur seekha ki har safar kuch sikhata hai.",
  comedy:name+" shehar ka sabse mazedaar insaan banna chahta tha. Kuch mazedaar galtiyon ke baad sab saath hansne lage aur dost ban gaye.",
  mystery:name+" ko purani library ke paas ek ajeeb chitthi mili. Nishaniyon ko samajhkar "+name+" ne gum hui kitaab ka raaz suljha diya.",
  fantasy:name+" ek jaadui bageeche mein pahunch gaya jahan ped baat karte the. Sabne milkar bageeche ko bachaya aur teamwork ki taakat samjhi."
  };
+
  currentCreated=(l==="hi"?hi:en)[genre];
+
  $("createdStory").textContent=currentCreated;
  $("saveCreated").style.display="inline-block";
  $("copyCreated").style.display="inline-block";
@@ -376,34 +536,51 @@ function createStory(){
 
 function saveCreatedStory(){
  if(!currentCreated)return;
+
  created.push({
   title:$("character").value.trim()||"My Story",
   body:currentCreated
  });
+
  localStorage.setItem("createdStories",JSON.stringify(created));
  alert("Your story is saved!");
 }
 
 function copyCreatedStory(){
  if(!currentCreated)return;
+
  if(navigator.clipboard){
   navigator.clipboard.writeText(currentCreated)
   .then(()=>alert("Copied!"))
   .catch(()=>alert(currentCreated));
- }else alert(currentCreated);
+ }else{
+  alert(currentCreated);
+ }
 }
 
-/* PWA service worker registration */
+/* Service Worker Registration */
 if("serviceWorker" in navigator){
  navigator.serviceWorker.register("./sw.js")
  .catch(error=>console.log("Service Worker:",error));
 }
 
+/* App startup */
 updatePoints();
 updateProfile();
 newJoke();
 renderStories();
 nextQuestion();
+
+window.addEventListener("load",function(){
+ setTimeout(function(){
+  const splash=$("splashScreen");
+  if(splash){
+   splash.style.opacity="0";
+   setTimeout(()=>splash.remove(),500);
+  }
+ },1500);
+});
 </script>
+
 </body>
 </html>
